@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="청소년들의 따뜻한 마음 성장을 돕는 사회정서교육(SEL) 인터랙티브 웹페이지입니다. 오늘의 감정을 기록하고 마음 호흡을 통해 감정을 다스려보세요.">
+  <title>마음 자람 터 - 청소년 사회정서교육(SEL) 공간</title>
+  <!-- Google Fonts: Noto Sans KR (기본), Gamja Flower (아기자기한 포인트용) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="main-header" class="site-header">
+    <div class="header-container">
+      <h1 id="site-logo" class="logo-title">🌱 마음 자람 터</h1>
+      <nav id="main-nav" class="nav-links">
+        <a href="#emotion-weather-board" class="nav-item">오늘의 마음 날씨</a>
+        <a href="#breathing-sanctuary" class="nav-item">마음 숨쉬기</a>
+        <a href="#affirmation-card-generator" class="nav-item">긍정 확언 카드</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero-banner" class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2 class="hero-title">내 마음의 소리에 귀 기울여 보아요</h2>
+      <p class="hero-subtitle">매일 조금씩 마음이 자라는 우리들을 위한 따뜻한 쉼터</p>
+      <a href="#emotion-weather-board" class="btn-primary" id="btn-start-journey">시작하기</a>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main id="main-content" class="container">
+    
+    <!-- Section 1: Emotion Weather Board -->
+    <section id="emotion-weather-board" class="content-card emotion-board-section">
+      <div class="section-header">
+        <h3 class="section-title">🌤️ 오늘 나의 마음 날씨는 어떤가요?</h3>
+        <p class="section-desc">지금 내 마음속 감정을 솔직하게 골라보세요. 어떤 감정이든 모두 소중한 내 마음이에요.</p>
+      </div>
+      
+      <div class="emotion-buttons" id="emotion-selector-group">
+        <button class="emotion-btn btn-happy" id="btn-happy" data-emotion="happy">
+          <span class="emoji">😊</span>
+          <span class="emotion-label">기쁨</span>
+        </button>
+        <button class="emotion-btn btn-calm" id="btn-calm" data-emotion="calm">
+          <span class="emoji">🍃</span>
+          <span class="emotion-label">차분</span>
+        </button>
+        <button class="emotion-btn btn-sad" id="btn-sad" data-emotion="sad">
+          <span class="emoji">😢</span>
+          <span class="emotion-label">슬픔</span>
+        </button>
+        <button class="emotion-btn btn-anxious" id="btn-anxious" data-emotion="anxious">
+          <span class="emoji">😰</span>
+          <span class="emotion-label">걱정</span>
+        </button>
+        <button class="emotion-btn btn-angry" id="btn-angry" data-emotion="angry">
+          <span class="emoji">😡</span>
+          <span class="emotion-label">화남</span>
+        </button>
+      </div>
+
+      <!-- Selected Emotion Feedback Card -->
+      <div class="emotion-feedback" id="emotion-feedback-card">
+        <div class="feedback-inner">
+          <span class="feedback-emoji" id="feedback-emoji">🌱</span>
+          <div class="feedback-text-group">
+            <h4 class="feedback-title" id="feedback-title">내 마음에 알맞는 활동을 추천해 드려요</h4>
+            <p class="feedback-body" id="feedback-message">위의 감정 아이콘을 클릭해서 오늘 내 마음을 표현해보세요!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Breathing Sanctuary -->
+    <section id="breathing-sanctuary" class="content-card breathing-section">
+      <div class="section-header">
+        <h3 class="section-title">🌬️ 마음 숨쉬기 (4-4-4 호흡법)</h3>
+        <p class="section-desc">불안하거나 화가 날 때, 혹은 마음을 가라앉히고 싶을 때 둥근 원의 크기에 맞춰 숨을 깊게 쉬어보세요.</p>
+      </div>
+
+      <div class="breathing-container">
+        <!-- Visual Breathing Guide Circle -->
+        <div class="breathing-circle-outer" id="breathing-circle-outer">
+          <div class="breathing-circle-inner" id="breathing-circle-inner">
+            <span class="breathing-text" id="breathing-instruction">준비</span>
+          </div>
+        </div>
+
+        <div class="breathing-controls">
+          <button class="btn-control" id="btn-breathing-control">호흡 시작하기</button>
+          <button class="btn-control btn-secondary" id="btn-breathing-reset" disabled>초기화</button>
+        </div>
+        
+        <div class="breathing-stats">
+          <p id="breathing-phase-info">숨을 천천히 들이마시고 내쉬는 3단계 훈련입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Affirmation Card Generator -->
+    <section id="affirmation-card-generator" class="content-card affirmation-section">
+      <div class="section-header">
+        <h3 class="section-title">💖 나를 응원하는 긍정 확언 카드</h3>
+        <p class="section-desc">나에게 힘이 되어주는 말 한마디를 적고 예쁜 응원 카드를 만들어 간직해보세요.</p>
+      </div>
+
+      <div class="affirmation-grid">
+        <!-- Input Form -->
+        <div class="affirmation-form">
+          <div class="form-group">
+            <label for="input-user-name">내 이름</label>
+            <input type="text" id="input-user-name" placeholder="이름을 입력하세요 (예: 민우)" maxlength="10">
+          </div>
+          <div class="form-group">
+            <label for="select-card-theme">카드 테마 색상</label>
+            <select id="select-card-theme">
+              <option value="theme-yellow">따스한 햇살 (노랑)</option>
+              <option value="theme-green">포근한 새싹 (연두)</option>
+              <option value="theme-blue">시원한 하늘 (파랑)</option>
+              <option value="theme-pink">사랑스런 꽃잎 (분홍)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="textarea-affirmation">나에게 해주고 싶은 말</label>
+            <textarea id="textarea-affirmation" rows="3" placeholder="예) 나는 언제나 노력하는 멋진 사람이야! / 오늘도 고생 많았어, 힘내자!" maxlength="60"></textarea>
+          </div>
+          <button class="btn-primary btn-block" id="btn-generate-card">카드 만들기</button>
+        </div>
+
+        <!-- Preview Card -->
+        <div class="affirmation-preview">
+          <div class="preview-card theme-yellow" id="preview-card-element">
+            <div class="card-sparkles">✨</div>
+            <p class="card-message" id="preview-message">"여기에 나만의 멋진 응원 한마디가 들어갑니다!"</p>
+            <div class="card-author">
+              <span class="author-name" id="preview-author">나에게</span>
+              <span class="author-title">보내는 따뜻한 편지</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-secondary" id="btn-save-gallery" disabled>내 앨범에 보관하기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Card Gallery -->
+      <div class="gallery-wrapper" id="my-card-gallery-wrapper">
+        <h4 class="gallery-title">📁 나의 마음 앨범</h4>
+        <div class="gallery-grid" id="gallery-grid-element">
+          <!-- Dynamically generated cards will append here -->
+          <div class="gallery-empty-state" id="gallery-empty-text">아직 보관된 카드가 없습니다. 첫 카드를 만들어보세요!</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-container">
+      <p>© 2026 마음 자람 터. 모든 청소년이 자신을 사랑할 수 있도록 돕습니다.</p>
+    </div>
+  </footer>
+
+  <!-- JS Link -->
+  <script src="script.js"></script>
+</body>
+</html>
